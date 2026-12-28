@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cocktail Explorer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-content">
+      <a class="logo" href="#">Cocktail<span>Explorer</span></a>
+      <p>Find your favourite drinks</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Discover Drinks</h1>
+      <p>Search for a cocktail and add up to 7 drinks to your group.</p>
+      <form id="searchForm" class="search-form">
+        <input id="searchInput" type="search" placeholder="Search by drink name..." aria-label="Search drinks">
+        <button type="submit" id="searchButton">Search</button>
+      </form>
+    </section>
+
+    <div class="content-layout">
+      <section class="drinks-section">
+        <div class="section-heading">
+          <h2 id="resultsHeading">Popular Drinks</h2>
+          <span id="resultsCount" class="muted"></span>
+        </div>
+        <div id="drinkList" class="drink-grid">
+          <p class="message">Loading drinks...</p>
+        </div>
+      </section>
+
+      <aside class="group-panel">
+        <div class="group-heading">
+          <h2>My Drink Group</h2>
+          <span class="count-badge" id="groupCount">0 / 7</span>
+        </div>
+        <p class="muted">Your selected drinks will appear here.</p>
+        <div id="groupList" class="group-list">
+          <p class="empty-group">No drinks added yet.</p>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <div id="detailsModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-backdrop" data-close-modal="true"></div>
+    <div class="modal-content">
+      <button class="modal-close" id="closeModal" aria-label="Close details">&times;</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <p>Drink information provided by TheCocktailDB API.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
